@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi mejor amiga ✨</title>
+    <style>
+        body { margin: 0; background: #000; color: white; font-family: 'Arial', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; overflow: hidden; text-align: center; transition: 2s; }
+        #contenido { width: 80%; max-width: 600px; }
+        .btn-loco { padding: 15px 30px; font-size: 1.5rem; background: #ff007f; border: none; border-radius: 50px; color: white; cursor: pointer; position: absolute; transition: 0.1s; }
+        .texto-nostalgico { font-size: 1.8rem; line-height: 1.4; color: #ffb7c5; text-shadow: 0 0 10px #ff1493; }
+        .cartas-container { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .carta { background: white; color: #d63384; padding: 15px; border-radius: 10px; font-weight: bold; transform: scale(0); transition: 0.5s; }
+        .visible { transform: scale(1) !important; }
+        #figura-corriendo { font-size: 4rem; position: absolute; bottom: 10%; left: -100px; transition: 3s linear; }
+    </style>
+</head>
+<body>
+
+    <div id="contenido">
+        <button id="btnPrincipal" class="btn-loco">Toca aquí Ysmar ❤️</button>
+    </div>
+    <div id="figura-corriendo">🏃‍♂️💨</div>
+
+    <script>
+        const btn = document.getElementById('btnPrincipal');
+        const cont = document.getElementById('contenido');
+        const body = document.body;
+        const figura = document.getElementById('figura-corriendo');
+        let clics = 0;
+
+        const hablar = (msg, pitch = 1, rate = 1) => {
+            const u = new SpeechSynthesisUtterance(msg);
+            u.pitch = pitch; u.rate = rate; u.lang = 'es-ES';
+            window.speechSynthesis.speak(u);
+        };
+
+        // FASE 1: LOS 8 CLICS
+        btn.addEventListener('click', () => {
+            clics++;
+            if (clics < 8) {
+                btn.innerText = "¡Casi!";
+                btn.style.top = Math.random() * 80 + "%";
+                btn.style.left = Math.random() * 80 + "%";
+            } else if (clics === 8) {
+                faseSusto();
+            }
+        });
+
+        // FASE 2: EL SUSTO
+        function faseSusto() {
+            btn.style.display = 'none';
+            body.style.background = "red";
+            cont.innerHTML = "<h1 style='font-size:5rem'>¡VOLVISTE A CAER! JAJAJAJA</h1>";
+            hablar("¡Volviste a caer! Qué tonta eres, jajajaja", 0.5, 1.5);
+            
+            setTimeout(faseNostalgica, 4000);
+        }
+
+        // FASE 3 Y 4: NOSTALGIA
+        function faseNostalgica() {
+            body.style.background = "linear-gradient(to bottom, #1a1a2e, #16213e)";
+            cont.innerHTML = "<div id='maquina' class='texto-nostalgico'></div>";
+            const texto = "Han pasado 4 años desde ese primer hola, de nuestros dos esclavos solo nos quedamos con la tuya. Creo que debí esperar el 14 pero me da ladilla... Yo siempre 😂😅 pero bue, has sido muchas cosas en mi vida y lo aprecio mucho, eres demasiado rara, digamos que linda, pero siempre has estado cuando te necesito y...";
+            
+            let i = 0;
+            hablar(texto, 1, 0.9);
+            const interval = setInterval(() => {
+                document.getElementById('maquina').innerHTML += texto.charAt(i);
+                i++;
+                if (i >= texto.length) {
+                    clearInterval(interval);
+                    setTimeout(faseCartas, 3000);
+                }
+            }, 50);
+        }
+
+        // FASE CARTAS
+        function faseCartas() {
+            body.style.background = "#000";
+            cont.innerHTML = `<h2 class='texto-nostalgico'>Quien diria que me haz venido soportando 1,460 dias enfermita, yo se que no soy muy sentimental y te termino tratando del orto pero vos sabe que te quelo.</h2>
+            <div class='cartas-container'>
+                <div class='carta' id='c1'>ERES</div>
+                <div class='carta' id='c2'>LA MEJOR</div>
+                <div class='carta' id='c3'>ENFERMITA</div>
+            </div>`;
+            setTimeout(() => document.getElementById('c1').classList.add('visible'), 500);
+            setTimeout(() => document.getElementById('c2').classList.add('visible'), 1000);
+            setTimeout(() => document.getElementById('c3').classList.add('visible'), 1500);
+            
+            setTimeout(faseArhanza, 6000);
+        }
+
+        // FASE 5: EL REMATE DE ARHANZA
+        function faseArhanza() {
+            body.style.background = "#000";
+            cont.innerHTML = "<h1 style='color:white'>¿Sera que esto le guste a Arhanza? 😍</h1>";
+            hablar("¿Será que esto le guste a Arhanza? ¡Voy a intentar!", 1.2, 1);
+            
+            setTimeout(() => {
+                figura.style.left = "110%"; // Chico corriendo
+                setTimeout(() => {
+                    figura.style.transition = "0.5s";
+                    figura.style.transform = "rotate(90deg)"; // Se cae
+                    cont.innerHTML += "<h2 style='margin-top:20px'>*Se cae y come migajas* 🤡</h2>";
+                    hablar("¡Ay! Me caí por andar de intenso", 0.8, 1.2);
+                }, 1500);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
